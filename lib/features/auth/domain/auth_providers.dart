@@ -1,0 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../auth_service.dart';
+
+final authStateChangesProvider = StreamProvider<User?>((ref) {
+  return Supabase.instance.client.auth.onAuthStateChange.map(
+    (event) => event.session?.user,
+  );
+});
+
+final currentUserProvider = Provider<User?>((ref) {
+  return Supabase.instance.client.auth.currentUser;
+});
+
+final authServiceProvider = Provider((ref) => AuthService());
